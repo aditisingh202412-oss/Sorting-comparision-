@@ -1,1 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Sort vs Merge Sort</title>
 
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+header {
+    background: #101c35;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin-bottom: 12px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 15px 0;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.result {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 9px;
+    border: 1px solid #ddd;
+}
+
+.result h3 {
+    margin-bottom: 12px;
+}
+
+.output {
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.time {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.bars {
+    height: 130px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.bar {
+    flex: 1;
+    min-width: 2px;
+    background: #3b82f6;
+    border-radius: 3px 3px 0 0;
+}
+
+footer {
+    background: #101c35;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+}
+
+iframe {
+    width: 100%;
+    height: 500px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sorting Algorithm Comparison</h1>
+    <p>Bubble Sort vs Merge Sort</p>
+    <p>Data Structures and Algorithms Project</p>
+</header>
+
+<div class="container">
+
+<section class="card">
+    <h2>Enter Your Data</h2>
+    <p>Enter numbers separated by commas.</p>
+
+    <input id="numbers"
+    value="64,25,12,22,11,90,34"
+    placeholder="Example: 64,25,12,22,11">
+
+    <button onclick="compareSorts()">Compare Algorithms</button>
+    <button onclick="resetPage()">Reset</button>
+    <p id="message"></p>
+</section>
+
+<section class="card">
+    <h2>Performance Results</h2>
+
+    <div class="results">
+
+        <div class="result">
+            <h3>Bubble Sort</h3>
+            <p>Time Complexity: O(n²)</p>
+            <p>Space Complexity: O(1)</p>
+            <p class="time" id="bubbleTime">--</p>
+            <div id="bubbleOutput" class="output">
+                Sorted output will appear here.
+            </div>
+            <div id="bubbleBars" class="bars"></div>
+        </div>
+
+        <div class="result">
+            <h3>Merge Sort</h3>
+            <p>Time Complexity: O(n log n)</p>
+            <p>Space Complexity: O(n)</p>
+            <p class="time" id="mergeTime">--</p>
+            <div id="mergeOutput" class="output">
+                Sorted output will appear here.
+            </div>
+            <div id="mergeBars" class="bars"></div>
+        </div>
+
+    </div>
+</section>
+
+<section class="card">
+    <h2>Algorithm Comparison</h2>
+    <div id="comparison">
+        Run both algorithms to see the comparison.
+    </div>
+</section>
+
+<section class="card">
+    <h2>About Bubble Sort</h2>
+    <p>
+    Bubble Sort repeatedly compares adjacent elements
+    and swaps them if they are in the wrong order.
+    </p>
+</section>
+
+<section class="card">
+    <h2>About Merge Sort</h2>
+    <p>
+    Merge Sort divides the array into smaller parts,
+    sorts them recursively and merges the sorted parts.
+    </p>
+</section>
+
+<section class="card">
+    <h2>Project Assignment PDF</h2>
+    <p>Read the project document below.</p>
+    <iframe src="assignment.pdf"></iframe>
+    <p>
+        <a href="assignment.pdf" target="_blank">
+        Open or download PDF
+        </a>
+    </p>
+</section>
+
+</div>
+
+<footer>
+    <p>DSA Project | Sorting Algorithm Comparison</p>
+    <p>Bubble Sort and Merge Sort</p>
+</footer>
+
+<script>
+
+function bubbleSort(arr) {
+    let a = [...arr];
+
+    for (let i = 0; i < a.length - 1; i++) {
+        let swapped = false;
+
+        for (let j = 0; j < a.length - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                [a[j], a[j + 1]] = [a[j + 1], a[j]];
+                swapped = true;
+            }
+        }
+
+        if (!swapped) break;
+    }
+
+    return a;
+}
+
+function mergeSort(arr) {
+    if (arr.length <= 1) return arr;
+
+    let mid = Math.floor(arr.length / 2);
+
+    let left = mergeSort(arr.slice(0, mid));
+    let right = mergeSort(arr.slice(mid));
+
+    return merge(left, right);
+}
+
+function merge(left, right) {
+    let result = [];
+    let i = 0, j = 0;
+
+    while (i < left.length && j < right.length) {
+        if (left[i] <= right[j]) {
+            result.push(left[i++]);
+        } else {
+            result.push(right[j++]);
+        }
+    }
+
+    return result.concat(left.slice(i), right.slice(j));
+}
+
+function benchmark(sortFunction, data) {
+    let times = [];
+    let output;
+
+    // Warm-up
+    sortFunction([...data]);
+
+    // Repeat to reduce timing noise
+    for (let i = 0; i < 7; i++) {
+        let copy = [...data];
+        let start = performance.now();
+
+        output = sortFunction(copy);
+
+        let end = performance.now();
+        times.push(end - start);
+    }
+
+    times.sort((a, b) => a - b);
+
+    return {
+        result: output,
+        time: times[3]
+    };
+}
+
+function showBars(data, elementId) {
+    let max = Math.max(...data, 1);
+    let container = document.getElementById(elementId);
+
+    container.innerHTML = "";
+
+    data.forEach(value => {
+        let bar = document.createElement("div");
+        bar.className = "bar";
+        bar.style.height = (value / max * 100) + "%";
+        bar.title = value;
+        container.appendChild(bar);
+    });
+}
+
+function compareSorts() {
+    let input = document.getElementById("numbers").value;
+
+    let data = input.split(",").map(x => x.trim());
+
+    if (!input.trim() || data.some(x => x === "" ||
+        !Number.isFinite(Number(x)))) {
+        document.getElementById("message").textContent =
+            "Please enter valid comma-separated numbers.";
+        return;
+    }
+
+    data = data.map(Number);
+
+    if (data.length > 5000) {
+        document.getElementById("message").textContent =
+            "Please enter at most 5000 numbers.";
+        return;
+    }
+
+    document.getElementById("message").textContent =
+        "Both algorithms tested on the same input list.";
+
+    let bubble = benchmark(bubbleSort, data);
+    let merge = benchmark(mergeSort, data);
+
+    document.getElementById("bubbleTime").textContent =
+        bubble.time.toFixed(5) + " ms";
+
+    document.getElementById("mergeTime").textContent =
+        merge.time.toFixed(5) + " ms";
+
+    document.getElementById("bubbleOutput").textContent =
+        "Sorted: " + bubble.result.join(", ");
+
+    document.getElementById("mergeOutput").textContent =
+        "Sorted: " + merge.result.join(", ");
+
+    showBars(bubble.result, "bubbleBars");
+    showBars(merge.result, "mergeBars");
+
+    let faster = bubble.time < merge.time ?
+        "Bubble Sort" :
+        merge.time < bubble.time ? "Merge Sort" :
+        "Nearly equal";
+
+    document.getElementById("comparison").innerHTML =
+        "<p>Input size: " + data.length + " elements</p>" +
+        "<p>Bubble Sort median: " + bubble.time.toFixed(5) +
+        " ms</p>" +
+        "<p>Merge Sort median: " + merge.time.toFixed(5) +
+        " ms</p>" +
+        "<p>Faster in this measurement: <b>" + faster + "</b></p>" +
+        "<p>Both outputs are equal: <b>" +
+        (JSON.stringify(bubble.result) ===
+         JSON.stringify(merge.result) ? "Yes" : "No") +
+        "</b></p>";
+}
+
+function resetPage() {
+    document.getElementById("numbers").value =
+        "64,25,12,22,11,90,34";
+
+    ["bubbleTime", "mergeTime"].forEach(id => {
+        document.getElementById(id).textContent = "--";
+    });
+
+    ["bubbleOutput", "mergeOutput",
+     "bubbleBars", "mergeBars"].forEach(id => {
+        document.getElementById(id).innerHTML = "";
+    });
+
+    document.getElementById("comparison").textContent =
+        "Run both algorithms to see the comparison.";
+
+    document.getElementById("message").textContent = "";
+}
+
+</script>
+
+</body>
+</html>
